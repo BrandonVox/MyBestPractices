@@ -49,7 +49,7 @@ private: // Function
 
 	UAnimInstance* GetAnimInstanceFromOwner() const;
 	
-	void SetupNextSection();
+	void SetupNextSection(FName InNextSectionName);
 
 private: // Property
 	UPROPERTY(EditDefaultsOnly, Category = "MBP Settings")

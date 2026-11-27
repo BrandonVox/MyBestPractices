@@ -66,7 +66,7 @@ void UMComponent_Attack::Server_TryAttack_Implementation()
 	{
 		if (Name_Section_Next != NAME_None)
 		{
-			SetupNextSection();
+			SetupNextSection(Name_Section_Next);
 			UE_LOG(LogTemp, Warning, TEXT("Consume Combo Input"));
 			Name_Section_Next = NAME_None;
 		}
@@ -95,7 +95,7 @@ void UMComponent_Attack::HandleComboWindow_Open(FName InName_Section_Next)
 	// check if client -> then advanced
 	if (GetOwnerRole() != ROLE_Authority) // not server/standalone
 	{
-		SetupNextSection();
+		SetupNextSection(Name_Section_Next);
 	}
 }
 
@@ -110,13 +110,13 @@ void UMComponent_Attack::HandleComboWindow_Close()
 	Name_Section_Next = NAME_None;
 }
 
-void UMComponent_Attack::SetupNextSection()
+void UMComponent_Attack::SetupNextSection(FName InNextSectionName)
 {
 	UAnimInstance* AnimInstance_Owner = GetAnimInstanceFromOwner();
 	FName Name_Section_Current = AnimInstance_Owner->Montage_GetCurrentSection(Montage_Attack);
 
 	AnimInstance_Owner
-		->Montage_SetNextSection(Name_Section_Current, Name_Section_Next, Montage_Attack);
+		->Montage_SetNextSection(Name_Section_Current, InNextSectionName, Montage_Attack);
 }
 
 void UMComponent_Attack::ResetAttack()
