@@ -45,6 +45,21 @@ void UMComponent_Attack::BeginPlay()
 void UMComponent_Attack::LocalInputPressed()
 {
 	Server_TryAttack();
+
+	// autonomous proxy
+	if (bIsAttacking)
+	{
+		if (Name_Section_Next != NAME_None)
+		{
+			// is attacking & in combo window
+			// if AP -> chain combo 
+			if (GetOwnerRole() == ROLE_AutonomousProxy)
+			{
+				SetupNextSection(Name_Section_Next);
+				Name_Section_Next = NAME_None;
+			}
+		}
+	}
 }
 
 void UMComponent_Attack::TryAttack()
