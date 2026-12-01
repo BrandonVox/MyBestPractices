@@ -45,6 +45,9 @@ private: // Function
 
 	UFUNCTION()
 	void HandleAnyMontageBlendingOut(UAnimMontage* InMontage, bool bInterrupted);
+	
+	UFUNCTION()
+	void HandleAnyMontageSectionChanged(UAnimMontage* InMontage, FName InSectionName, bool bLooped);
 
 
 	UAnimInstance* GetAnimInstanceFromOwner() const;

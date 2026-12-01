@@ -29,8 +29,13 @@ void UMComponent_Attack::BeginPlay()
 {
 	Super::BeginPlay();
 
-	GetAnimInstanceFromOwner()
+	UAnimInstance* AnimInstance_Owner = GetAnimInstanceFromOwner();
+
+	AnimInstance_Owner
 		->OnMontageBlendingOut.AddDynamic(this, &UMComponent_Attack::HandleAnyMontageBlendingOut);
+
+	AnimInstance_Owner
+		->OnMontageSectionChanged.AddDynamic(this, &UMComponent_Attack::HandleAnyMontageSectionChanged);
 }
 
 
@@ -180,6 +185,17 @@ void UMComponent_Attack::HandleAnyMontageBlendingOut(UAnimMontage* InMontage, bo
 
 
 	ResetAttack();
+}
+
+void UMComponent_Attack::HandleAnyMontageSectionChanged(UAnimMontage* InMontage, FName InSectionName, bool bLooped)
+{
+	if (InMontage != Montage_Attack)
+	{
+		return;
+	}
+	
+	UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Section Changed: %s"), *InSectionName.ToString());
+	
 }
 
 UAnimInstance* UMComponent_Attack::GetAnimInstanceFromOwner() const
