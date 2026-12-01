@@ -196,6 +196,27 @@ void UMComponent_Attack::HandleAnyMontageSectionChanged(UAnimMontage* InMontage,
 	
 	UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Section Changed: %s"), *InSectionName.ToString());
 	
+	// Client Jump to new section
+	if (GetOwnerRole() == ROLE_Authority)
+	{
+		NetMulticast_ClientsOnly_RequestJumpToSection(InSectionName);
+	}
+}
+
+void UMComponent_Attack::NetMulticast_ClientsOnly_RequestJumpToSection_Implementation(FName SectionNameToJump)
+{
+	if (GetOwnerRole() == ROLE_Authority)
+	{
+		return;
+	}
+	
+	UAnimInstance* AnimInstance_Owner = GetAnimInstanceFromOwner();
+	if (AnimInstance_Owner->Montage_GetCurrentSection(Montage_Attack) == SectionNameToJump)
+	{
+		return;
+	}
+	
+	AnimInstance_Owner->Montage_JumpToSection(SectionNameToJump, Montage_Attack);
 }
 
 UAnimInstance* UMComponent_Attack::GetAnimInstanceFromOwner() const

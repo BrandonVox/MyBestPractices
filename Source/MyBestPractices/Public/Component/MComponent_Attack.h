@@ -34,6 +34,9 @@ private: // Function
 
 	UFUNCTION(Server, Reliable)
 	void Server_TryAttack();
+	
+	UFUNCTION(NetMulticast, Reliable)
+	void NetMulticast_ClientsOnly_RequestJumpToSection(FName SectionNameToJump);
 
 	void PlayMontage_Attack();
 	void Set_bIsAttacking(bool bNewValue);
@@ -45,7 +48,7 @@ private: // Function
 
 	UFUNCTION()
 	void HandleAnyMontageBlendingOut(UAnimMontage* InMontage, bool bInterrupted);
-	
+
 	UFUNCTION()
 	void HandleAnyMontageSectionChanged(UAnimMontage* InMontage, FName InSectionName, bool bLooped);
 
