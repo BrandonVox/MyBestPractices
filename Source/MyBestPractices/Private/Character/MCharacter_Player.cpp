@@ -5,33 +5,10 @@
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "Camera/CameraComponent.h"
 #include "Component/MComponent_Attack.h"
-#include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/SpringArmComponent.h"
 
 AMCharacter_Player::AMCharacter_Player()
 {
-	SpringArmComponent = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArmComponent"));
-
-	CameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("CameraComponent"));
-
-	// attach camera to the root component of the character
-	// attach the camera to camera boom first
-	// attach the camera boom is the root component
-	CameraComponent->SetupAttachment(SpringArmComponent, USpringArmComponent::SocketName);
-	SpringArmComponent->SetupAttachment(GetRootComponent());
-
-	// make the camera follow the controller's rotation
-	SpringArmComponent->bUsePawnControlRotation = true;
-	CameraComponent->bUsePawnControlRotation = false;
-
-	// controller rotation has 3 values: yaw pitch roll
-	bUseControllerRotationYaw = false;
-	bUseControllerRotationPitch = false;
-	bUseControllerRotationRoll = false;
-
-	GetCharacterMovement()->bOrientRotationToMovement = true;
 }
 
 void AMCharacter_Player::PawnClientRestart()
@@ -133,12 +110,12 @@ void AMCharacter_Player::HandleIA_Move_Triggered(const FInputActionValue& InputA
 
 
 	// Unit vector for directional
-	FVector Camera_Direction_Right = CameraComponent->GetRightVector().GetSafeNormal();
-	FVector Movement_Direction_Forward =
-		FVector::CrossProduct(Camera_Direction_Right, FVector::UpVector).GetSafeNormal();
-
-	AddMovementInput(Movement_Direction_Forward, AxisValue.Y);
-	AddMovementInput(Camera_Direction_Right, AxisValue.X);
+	// FVector Camera_Direction_Right = CameraComponent->GetRightVector().GetSafeNormal();
+	// FVector Movement_Direction_Forward =
+	// 	FVector::CrossProduct(Camera_Direction_Right, FVector::UpVector).GetSafeNormal();
+	//
+	// AddMovementInput(Movement_Direction_Forward, AxisValue.Y);
+	// AddMovementInput(Camera_Direction_Right, AxisValue.X);
 }
 
 void AMCharacter_Player::HandleIA_Attack_Triggered(const FInputActionValue& InputActionValue)

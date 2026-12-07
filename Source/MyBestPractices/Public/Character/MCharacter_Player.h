@@ -33,12 +33,6 @@ private: // Function
 	void HandleIA_Attack_Triggered(const FInputActionValue& InputActionValue);
 
 private: // Property
-	UPROPERTY(VisibleDefaultsOnly)
-	TObjectPtr<USpringArmComponent> SpringArmComponent; // Camera boom
-
-	UPROPERTY(VisibleDefaultsOnly)
-	TObjectPtr<UCameraComponent> CameraComponent;
-
 	UPROPERTY(EditDefaultsOnly, Category = "MBP Settings | Input")
 	TObjectPtr<UInputMappingContext> IMC_BasicMovement;
 	
