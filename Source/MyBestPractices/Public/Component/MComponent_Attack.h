@@ -71,4 +71,7 @@ private: // Property
 	TObjectPtr<USoundBase> Sound_ComboWindow;
 	
 	FName Name_Section_Next = NAME_None;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "MBP Settings")
+	FName Tag_Component_Mesh_Visual = FName(TEXT("Visual"));
 };

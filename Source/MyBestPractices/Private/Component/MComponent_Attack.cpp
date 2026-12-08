@@ -96,13 +96,7 @@ void UMComponent_Attack::Server_TryAttack_Implementation()
 void UMComponent_Attack::PlayMontage_Attack()
 {
 	UE_LOG(LogTemp, Warning, TEXT("PlayMontage_Attack"));
-
-	USkeletalMeshComponent* Comp_Mesh = GetOwner()->FindComponentByClass<USkeletalMeshComponent>();
-	if (Comp_Mesh != nullptr)
-	{
-		UAnimInstance* AnimInstance_My = Comp_Mesh->GetAnimInstance();
-		AnimInstance_My->Montage_Play(Montage_Attack);
-	}
+	GetAnimInstanceFromOwner()->Montage_Play(Montage_Attack);
 }
 
 void UMComponent_Attack::HandleComboWindow_Open(FName InName_Section_Next)
@@ -193,9 +187,9 @@ void UMComponent_Attack::HandleAnyMontageSectionChanged(UAnimMontage* InMontage,
 	{
 		return;
 	}
-	
+
 	UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Section Changed: %s"), *InSectionName.ToString());
-	
+
 	// Client Jump to new section
 	if (GetOwnerRole() == ROLE_Authority)
 	{
@@ -209,17 +203,23 @@ void UMComponent_Attack::NetMulticast_ClientsOnly_RequestJumpToSection_Implement
 	{
 		return;
 	}
-	
+
 	UAnimInstance* AnimInstance_Owner = GetAnimInstanceFromOwner();
 	if (AnimInstance_Owner->Montage_GetCurrentSection(Montage_Attack) == SectionNameToJump)
 	{
 		return;
 	}
-	
+
 	AnimInstance_Owner->Montage_JumpToSection(SectionNameToJump, Montage_Attack);
 }
 
 UAnimInstance* UMComponent_Attack::GetAnimInstanceFromOwner() const
 {
-	return GetOwner()->FindComponentByClass<USkeletalMeshComponent>()->GetAnimInstance();
+	USkeletalMeshComponent* Mesh_Visual = GetOwner()->FindComponentByTag<USkeletalMeshComponent>(Tag_Component_Mesh_Visual);
+	if (Mesh_Visual == nullptr)
+	{
+		return nullptr;
+	}
+	
+	return Mesh_Visual->GetAnimInstance();
 }
