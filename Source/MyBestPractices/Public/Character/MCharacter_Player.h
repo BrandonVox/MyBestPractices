@@ -24,6 +24,10 @@ public: // Function
 
 	virtual void PawnClientRestart() override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	
+protected: // Function
+	UFUNCTION(BlueprintNativeEvent)
+	bool ShouldNormalizeMovementInput() const;
 
 private: // Function
 	void SetupInputMappingContext();

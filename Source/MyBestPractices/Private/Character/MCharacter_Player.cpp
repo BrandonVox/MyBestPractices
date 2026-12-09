@@ -105,18 +105,26 @@ void AMCharacter_Player::HandleIA_Look_Triggered(const FInputActionValue& InputA
 void AMCharacter_Player::HandleIA_Move_Triggered(const FInputActionValue& InputActionValue)
 {
 	FVector2D AxisValue = InputActionValue.Get<FVector2D>().GetClampedToMaxSize(1.f);
-	AxisValue.Normalize();
+	if (ShouldNormalizeMovementInput())
+	{
+		AxisValue.Normalize();
+	}
 
 	UE_LOG(LogTemp, Warning, TEXT("Moment Input Length = %f"), AxisValue.Length());
-	
+
 	FRotator Rotation_Controller = FRotator(0.0, GetControlRotation().Yaw, 0.0);
 	FRotationMatrix RotationMatrix_Movement = FRotationMatrix(Rotation_Controller);
-	
+
 	FVector Movement_Direction_Forward = RotationMatrix_Movement.GetUnitAxis(EAxis::X);
 	FVector Movement_Direction_Right = RotationMatrix_Movement.GetUnitAxis(EAxis::Y);
-	
+
 	AddMovementInput(Movement_Direction_Forward, AxisValue.Y);
 	AddMovementInput(Movement_Direction_Right, AxisValue.X);
+}
+
+bool AMCharacter_Player::ShouldNormalizeMovementInput_Implementation() const
+{
+	return true;
 }
 
 void AMCharacter_Player::HandleIA_Attack_Triggered(const FInputActionValue& InputActionValue)
