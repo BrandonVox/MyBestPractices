@@ -105,8 +105,9 @@ void AMCharacter_Player::HandleIA_Look_Triggered(const FInputActionValue& InputA
 void AMCharacter_Player::HandleIA_Move_Triggered(const FInputActionValue& InputActionValue)
 {
 	FVector2D AxisValue = InputActionValue.Get<FVector2D>().GetClampedToMaxSize(1.f);
+	AxisValue.Normalize();
 
-	// UE_LOG(LogTemp, Warning, TEXT("Moment Input Length = %f"), AxisValue.Length());
+	UE_LOG(LogTemp, Warning, TEXT("Moment Input Length = %f"), AxisValue.Length());
 	
 	FRotator Rotation_Controller = FRotator(0.0, GetControlRotation().Yaw, 0.0);
 	FRotationMatrix RotationMatrix_Movement = FRotationMatrix(Rotation_Controller);
