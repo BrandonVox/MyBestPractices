@@ -7,6 +7,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 
+DEFINE_LOG_CATEGORY_STATIC(LogAttackComponent, Log, All);
+
 // Sets default values for this component's properties
 UMComponent_Attack::UMComponent_Attack()
 {
@@ -49,6 +51,13 @@ void UMComponent_Attack::BeginPlay()
 
 void UMComponent_Attack::LocalInputPressed()
 {
+#if ENABLE_VISUAL_LOG
+	if (FVisualLogger::Get().IsRecording())
+	{
+		UE_VLOG(GetOwner(), LogAttackComponent, Warning, TEXT("LocalInputPressed"));
+	}
+#endif
+
 	Server_TryAttack();
 
 	// autonomous proxy
@@ -215,11 +224,12 @@ void UMComponent_Attack::NetMulticast_ClientsOnly_RequestJumpToSection_Implement
 
 UAnimInstance* UMComponent_Attack::GetAnimInstanceFromOwner() const
 {
-	USkeletalMeshComponent* Mesh_Visual = GetOwner()->FindComponentByTag<USkeletalMeshComponent>(Tag_Component_Mesh_Visual);
+	USkeletalMeshComponent* Mesh_Visual = GetOwner()->FindComponentByTag<USkeletalMeshComponent>(
+		Tag_Component_Mesh_Visual);
 	if (Mesh_Visual == nullptr)
 	{
 		return nullptr;
 	}
-	
+
 	return Mesh_Visual->GetAnimInstance();
 }
