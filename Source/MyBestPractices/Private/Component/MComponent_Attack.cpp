@@ -7,7 +7,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogAttackComponent, Log, All);
+DEFINE_LOG_CATEGORY_STATIC(LogInputAttack, Log, All);
+DEFINE_LOG_CATEGORY_STATIC(LogPlayMontageAttack, Log, All);
 
 // Sets default values for this component's properties
 UMComponent_Attack::UMComponent_Attack()
@@ -54,7 +55,7 @@ void UMComponent_Attack::LocalInputPressed()
 #if ENABLE_VISUAL_LOG
 	if (FVisualLogger::Get().IsRecording())
 	{
-		UE_VLOG(GetOwner(), LogAttackComponent, Warning, TEXT("LocalInputPressed"));
+		UE_VLOG(GetOwner(), LogInputAttack, Warning, TEXT("LocalInputPressed"));
 	}
 #endif
 
@@ -96,7 +97,7 @@ void UMComponent_Attack::Server_TryAttack_Implementation()
 		if (Name_Section_Next != NAME_None)
 		{
 			SetupNextSection(Name_Section_Next);
-			UE_LOG(LogTemp, Warning, TEXT("Consume Combo Input"));
+			// UE_LOG(LogTemp, Warning, TEXT("Consume Combo Input"));
 			Name_Section_Next = NAME_None;
 		}
 	}
@@ -104,13 +105,19 @@ void UMComponent_Attack::Server_TryAttack_Implementation()
 
 void UMComponent_Attack::PlayMontage_Attack()
 {
-	UE_LOG(LogTemp, Warning, TEXT("PlayMontage_Attack"));
+#if ENABLE_VISUAL_LOG
+	if (FVisualLogger::Get().IsRecording())
+	{
+		UE_VLOG(GetOwner(), LogPlayMontageAttack, Display, TEXT("PlayMontage_Attack"));
+	}
+#endif
+	
 	GetAnimInstanceFromOwner()->Montage_Play(Montage_Attack);
 }
 
 void UMComponent_Attack::HandleComboWindow_Open(FName InName_Section_Next)
 {
-	UE_LOG(LogTemp, Warning, TEXT("HandleComboWindow_Open"));
+	// UE_LOG(LogTemp, Warning, TEXT("HandleComboWindow_Open"));
 	Component_Audio_ComboWindow = UGameplayStatics::SpawnSound2D(this, Sound_ComboWindow);
 
 	Name_Section_Next = InName_Section_Next;
@@ -118,7 +125,7 @@ void UMComponent_Attack::HandleComboWindow_Open(FName InName_Section_Next)
 
 void UMComponent_Attack::HandleComboWindow_Close()
 {
-	UE_LOG(LogTemp, Warning, TEXT("HandleComboWindow_Close"));
+	// UE_LOG(LogTemp, Warning, TEXT("HandleComboWindow_Close"));
 	if (Component_Audio_ComboWindow != nullptr)
 	{
 		Component_Audio_ComboWindow->Stop();
@@ -159,7 +166,7 @@ void UMComponent_Attack::OnSet_bIsAttacking()
 	}
 	else
 	{
-		// UE_LOG(LogTemp, Warning, TEXT("bIsAttacking = false"));
+		// // UE_LOG(LogTemp, Warning, TEXT("bIsAttacking = false"));
 	}
 }
 
@@ -184,7 +191,7 @@ void UMComponent_Attack::HandleAnyMontageBlendingOut(UAnimMontage* InMontage, bo
 		return;
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Blending Out"));
+	// UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Blending Out"));
 
 
 	ResetAttack();
@@ -197,7 +204,7 @@ void UMComponent_Attack::HandleAnyMontageSectionChanged(UAnimMontage* InMontage,
 		return;
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Section Changed: %s"), *InSectionName.ToString());
+	// UE_LOG(LogTemp, Warning, TEXT("Handle Attacking Montage Section Changed: %s"), *InSectionName.ToString());
 
 	// Client Jump to new section
 	if (GetOwnerRole() == ROLE_Authority)
