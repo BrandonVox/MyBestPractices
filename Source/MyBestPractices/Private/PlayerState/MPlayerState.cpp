@@ -17,3 +17,8 @@ AMPlayerState::AMPlayerState()
 	ASC_My->SetReplicationMode(EGameplayEffectReplicationMode::Mixed);
 	
 }
+
+UAbilitySystemComponent* AMPlayerState::GetAbilitySystemComponent() const
+{
+	return ASC_My;
+}
